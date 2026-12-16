@@ -59,6 +59,13 @@ EDITS = [
         'DEVICE_GPU_PREFIX=${KERNARIUM_DEVICE_GPU_PREFIX:-"$ROOT_DIR/.build/dependencies/apple-gpu-vulkan-experiment/ios-device-arm64"}',
         'DEVICE_GPU_PREFIX=${KERNARIUM_DEVICE_GPU_PREFIX:-"$ROOT_DIR/.build/dependencies/apple-gpu-vulkan-experiment/ios-simulator-arm64"}',
     ),
+    (
+        # savannah.gnu.org is unreachable from the Actions runner; use the
+        # GitHub mirror of the exact pinned gnulib commit.
+        "dependencies/manifest.tsv",
+        "https://git.savannah.gnu.org/git/gnulib.git",
+        "https://github.com/coreutils/gnulib.git",
+    ),
 ]
 
 
