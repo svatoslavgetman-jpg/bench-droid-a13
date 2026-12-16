@@ -66,6 +66,16 @@ EDITS = [
         "https://git.savannah.gnu.org/git/gnulib.git",
         "https://github.com/coreutils/gnulib.git",
     ),
+    (
+        "dependencies/manifest.tsv",
+        "https://git.savannah.gnu.org/git/libiconv.git",
+        "https://github.com/GitMirroring/libiconv.git",
+    ),
+    (
+        "dependencies/manifest.tsv",
+        "https://git.savannah.gnu.org/git/gawk.git",
+        "https://github.com/GitMirroring/gawk.git",
+    ),
 ]
 
 
