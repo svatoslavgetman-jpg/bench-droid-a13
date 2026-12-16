@@ -51,6 +51,7 @@ jobs:
         run: |
           ./dependencies/prepare.sh
           ./dependencies/prepare.sh --product apple-gpu-vulkan-experiment
+          ./dependencies/prepare.sh --archive-manifest dependencies/llvm/archives.tsv
 
       - name: Build software GPU prefix
         working-directory: kernarium
