@@ -48,7 +48,7 @@ jobs:
 
       - name: Install build tools
         run: |
-          brew install meson ninja pkg-config rsync bison flex
+          brew install meson ninja pkg-config rsync bison flex autoconf automake libtool
           python3 -m venv "$GITHUB_WORKSPACE/mesa-tools-venv"
           "$GITHUB_WORKSPACE/mesa-tools-venv/bin/pip" install mako packaging pyyaml
 
