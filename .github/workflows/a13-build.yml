@@ -46,6 +46,11 @@ jobs:
         run: python3 a13_patch.py --source kernarium
         # This file must be committed beside this workflow.
 
+      - name: Install build tools
+        run: |
+          brew install meson ninja pkg-config rsync bison flex
+          python3 -m pip install --user mako packaging pyyaml
+
       - name: Prepare dependencies
         working-directory: kernarium
         run: |
