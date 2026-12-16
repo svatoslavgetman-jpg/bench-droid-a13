@@ -1,0 +1,91 @@
+# Put this in a GitHub repo as .github/workflows/a13-build.yml.
+# It gives you a real macOS runner, patches Kernarium for A13, builds an IPA.
+name: build-bench-droid-a13
+
+on:
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: Display name inside the IPA
+        required: true
+        default: BENCH DROID
+
+jobs:
+  build:
+    # GitHub's macOS runner. Xcode 27 is preinstalled when available.
+    # If the label is not available yet, use macos-latest plus
+    #   sudo xcode-select -s /Applications/Xcode_27.app/Contents/Developer
+    runs-on: macos-latest
+    timeout-minutes: 240
+    steps:
+      - name: Select Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.app/Contents/Developer
+          fi
+          xcode-select -p
+          xcodebuild -version
+
+      - name: Checkout Kernarium
+        uses: actions/checkout@v4
+        with:
+          repository: imxieyi/Kernarium
+          ref: main
+          path: kernarium
+          fetch-depth: 1
+
+      - name: Show Xcode
+        run: |
+          xcode-select -p
+          xcodebuild -version
+
+      - name: Patch for A13 software renderer
+        run: python3 a13_patch.py --source kernarium
+        # This file must be committed beside this workflow.
+
+      - name: Prepare dependencies
+        working-directory: kernarium
+        run: |
+          ./dependencies/prepare.sh
+
+      - name: Build software GPU prefix for device
+        working-directory: kernarium
+        run: |
+          ./dependencies/build-apple-gpu.sh ios-simulator-arm64
+          ./dependencies/build-apple-gpu.sh ios-device-arm64
+
+      - name: Build iOS device runtime
+        working-directory: kernarium
+        run: |
+          cmake --preset kernarium-ios-device-android
+          cmake --build --preset kernarium-ios-device-android
+          Kernarium/scripts/package-ios-frameworks.sh --runtimes android
+
+      - name: Stage system image
+        working-directory: kernarium
+        run: Andarium/scripts/stage-system-image.py
+
+      - name: Archive IPA
+        working-directory: kernarium
+        run: |
+          xcodebuild -project Andarium/Andarium.xcodeproj \
+            -scheme Andarium -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/BenchDroid.xcarchive" \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO \
+            archive
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/BenchDroid.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$GITHUB_WORKSPACE/exportOptions.plist"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-droid-a13
+          path: ${{ runner.temp }}/export/*.ipa
+          retention-days: 14
+
+      - name: Brand IPA
+        # Rebrand locally with rebrand.py after download, then sign via AltStore.
+        run: echo "Download the artifact, run rebrand.py, then AltStore -> My Apps -> +"
