@@ -26,6 +26,9 @@ jobs:
           xcode-select -p
           xcodebuild -version
 
+      - name: Checkout kit
+        uses: actions/checkout@v4
+
       - name: Checkout Kernarium
         uses: actions/checkout@v4
         with:
