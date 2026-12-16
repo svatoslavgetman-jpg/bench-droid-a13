@@ -49,7 +49,8 @@ jobs:
       - name: Install build tools
         run: |
           brew install meson ninja pkg-config rsync bison flex
-          python3 -m pip install --user mako packaging pyyaml
+          python3 -m venv "$GITHUB_WORKSPACE/mesa-tools-venv"
+          "$GITHUB_WORKSPACE/mesa-tools-venv/bin/pip" install mako packaging pyyaml
 
       - name: Prepare dependencies
         working-directory: kernarium
@@ -61,7 +62,8 @@ jobs:
       - name: Build software GPU prefix
         working-directory: kernarium
         run: |
-          ./dependencies/build-apple-gpu.sh --platform ios-simulator \
+          UML_MESA_PYTHON="$GITHUB_WORKSPACE/mesa-tools-venv/bin/python" \
+            ./dependencies/build-apple-gpu.sh --platform ios-simulator \
             --prefix "$PWD/.build/dependencies/apple-gpu-vulkan-experiment/ios-simulator-arm64"
 
       - name: Build iOS device runtime
