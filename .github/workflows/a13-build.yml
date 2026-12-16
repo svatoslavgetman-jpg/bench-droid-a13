@@ -66,6 +66,12 @@ jobs:
             ./dependencies/build-apple-gpu.sh --platform ios-simulator \
             --prefix "$PWD/.build/dependencies/apple-gpu-vulkan-experiment/ios-simulator-arm64"
 
+      - name: Build iOS network deps
+        working-directory: kernarium
+        run: |
+          ./dependencies/prepare.sh --product ios-network
+          ./dependencies/build-ios-network.sh --platform ios --prefix "$PWD/.build/dependencies/ios-device-arm64/network"
+
       - name: Build iOS device runtime
         working-directory: kernarium
         run: |
