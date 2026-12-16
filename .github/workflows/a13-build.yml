@@ -50,6 +50,7 @@ jobs:
         working-directory: kernarium
         run: |
           ./dependencies/prepare.sh
+          ./dependencies/prepare.sh --product apple-gpu-vulkan-experiment
 
       - name: Build software GPU prefix
         working-directory: kernarium
