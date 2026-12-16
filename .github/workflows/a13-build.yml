@@ -51,11 +51,11 @@ jobs:
         run: |
           ./dependencies/prepare.sh
 
-      - name: Build software GPU prefix for device
+      - name: Build software GPU prefix
         working-directory: kernarium
         run: |
-          ./dependencies/build-apple-gpu.sh ios-simulator-arm64
-          ./dependencies/build-apple-gpu.sh ios-device-arm64
+          ./dependencies/build-apple-gpu.sh --platform ios-simulator \
+            --prefix "$PWD/.build/dependencies/apple-gpu-vulkan-experiment/ios-simulator-arm64"
 
       - name: Build iOS device runtime
         working-directory: kernarium
