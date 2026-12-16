@@ -15,7 +15,7 @@ jobs:
     # GitHub's macOS runner. Xcode 27 is preinstalled when available.
     # If the label is not available yet, use macos-latest plus
     #   sudo xcode-select -s /Applications/Xcode_27.app/Contents/Developer
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 240
     steps:
       - name: Select Xcode
